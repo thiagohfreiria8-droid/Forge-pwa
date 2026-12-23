@@ -1,4 +1,4 @@
-"use strict";
+"use strict"; 
 const BASE_EXERCISES = [
   ["Supino reto", "Peito", "Barra", "Intermediário", "Força", "Peitoral, tríceps, deltoide anterior"],
   ["Supino inclinado com halteres", "Peito", "Halteres", "Intermediário", "Hipertrofia", "Peitoral superior, tríceps"],
