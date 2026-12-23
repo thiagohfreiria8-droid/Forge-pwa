@@ -27,4 +27,4 @@ Na aba Today, toque 3 vezes em `FOUNDATION 01` (canto inferior direito).
 - A senha nunca vai para o navegador, mas o painel em si é código do front-end e os dados são locais:
   quem domina o DevTools consegue alterar os dados do próprio aparelho. Se o ADM passar a gravar dados
   compartilhados, o servidor precisa autenticar cada operação.
-- Não há limite de tentativas na função. Use senha forte.
+- Não há limite de tentativas na função. Use senha forte. 
