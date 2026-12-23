@@ -1,4 +1,4 @@
-// Persistência local centralizada e utilidades compartilhadas.
+// Persistência local centralizada e utilidades compartilhadas. 
 "use strict";
 const DEFAULT_TOP_NOTICE = "Bem-vindo ao FORGE. Treine com intenção.";
 
