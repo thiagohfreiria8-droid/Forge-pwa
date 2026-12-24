@@ -18,9 +18,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-i
 .nav a svg{width:22px;height:22px}
 .nav a[aria-current="page"]{color:var(--lime)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px}
-#view.enter .card{animation:up .2s ease both}
 .soft{background:linear-gradient(140deg,var(--card-soft),rgba(155,92,255,.18))}
-@keyframes up{from{opacity:0;transform:translateY(6px)}}
 .eyebrow{display:block;color:var(--purple);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .muted{color:var(--muted)}.small{font-size:12px}
 .big{font-size:30px;font-weight:700;letter-spacing:-.04em;display:block}
@@ -70,4 +68,76 @@ video,.preview{width:100%;border-radius:12px;background:#000;max-height:50dvh;ob
   .topbar,.bottom-nav{display:none}
   main{width:100%;padding:28px 24px}
 }
+/* ===== ANIMAÇÕES ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes grow-x{from{transform:scaleX(0)}}
+@keyframes grow-y{from{transform:scaleY(0)}}
+@keyframes sheet{from{opacity:0;transform:translateY(40px) scale(.95)}}
+@keyframes flame{0%,100%{filter:drop-shadow(0 0 2px rgba(163,255,18,.35));transform:scale(1)}50%{filter:drop-shadow(0 0 9px rgba(163,255,18,.85));transform:scale(1.08) rotate(-3deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(163,255,18,0)}50%{box-shadow:0 0 18px 0 rgba(163,255,18,.25)}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(155,92,255,.9)}to{box-shadow:0 0 0 8px rgba(155,92,255,0)}}
+@keyframes breathe{50%{opacity:.55}}
+
+/* Entrada das telas em cascata (só ao trocar de aba ou sub-aba) */
+#view.enter>*{animation:up .42s var(--ease) backwards}
+#view.enter>:nth-child(2){animation-delay:.05s}
+#view.enter>:nth-child(3){animation-delay:.1s}
+#view.enter>:nth-child(4){animation-delay:.15s}
+#view.enter>:nth-child(5){animation-delay:.2s}
+#view.enter>:nth-child(n+6){animation-delay:.25s}
+#view.enter .bar i{transform-origin:left;animation:grow-x .7s .25s var(--ease) backwards}
+#view.enter .chart i{transform-origin:bottom;animation:grow-y .6s var(--spring) backwards}
+#view.enter .chart i:nth-child(even){animation-delay:.12s}
+#view.enter .week .day{animation:up .35s var(--ease) backwards}
+#view.enter .week .day:nth-child(2){animation-delay:.04s}
+#view.enter .week .day:nth-child(3){animation-delay:.08s}
+#view.enter .week .day:nth-child(4){animation-delay:.12s}
+#view.enter .week .day:nth-child(5){animation-delay:.16s}
+#view.enter .week .day:nth-child(6){animation-delay:.2s}
+#view.enter .week .day:nth-child(7){animation-delay:.24s}
+
+/* Detalhes vivos */
+.logo svg{animation:flame 2.8s ease-in-out infinite}
+.day.today{animation:ring 1.8s ease-out 3}
+#rest{animation:breathe 1.6s ease-in-out infinite}
+a.btn[data-a="go-active"]{animation:glow 2.6s ease-in-out infinite}
+
+/* Navegação */
+.nav a{transition:color .2s,background-color .2s,transform .16s var(--ease)}
+.nav a svg{transition:transform .25s var(--spring),filter .25s}
+.nav a[aria-current="page"] svg{animation:pop .4s var(--spring);filter:drop-shadow(0 0 6px rgba(163,255,18,.6))}
+.nav a:active{transform:scale(.9)}
+
+/* Toques, foco e destaques */
+.btn{transition:transform .18s var(--spring),filter .16s,box-shadow .2s,border-color .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.btn:active:not(:disabled){transform:scale(.94);filter:brightness(1.12)}
+.segment button,.set button,.foundation button{transition:transform .18s var(--spring),background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.segment button:active,.set button:active{transform:scale(.9)}
+.foundation button:active{transform:scale(.96);color:var(--purple)}
+input,select{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(163,255,18,.14)}
+.card{transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.card:focus-within{border-color:rgba(155,92,255,.55)}
+[role="button"]{cursor:pointer;transition:transform .16s var(--ease),opacity .16s}
+[role="button"]:active{transform:translateX(4px);opacity:.75}
+.pop{animation:pop .4s var(--spring)}
+.set button.pop{box-shadow:0 0 16px rgba(163,255,18,.6)}
+
+/* Mouse (computador): não "gruda" no celular */
+@media(hover:hover){
+  .card:hover{border-color:rgba(155,92,255,.4);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(155,92,255,.25)}
+  .nav a:hover{color:var(--white)}
+  .nav a[aria-current="page"]:hover{color:var(--lime)}
+}
+
+/* Janela e aviso flutuante */
+.overlay{animation:fade .2s ease;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.overlay .card{animation:sheet .35s var(--spring)}
+#toast{transform:translateY(16px) scale(.96);transition:opacity .2s,transform .35s var(--spring)}
+#toast.show{transform:none}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
