@@ -1,6 +1,6 @@
 // Rede primeiro, cache como reserva offline. Nunca armazena a API de login.
 const CACHE = "forge-v1";
-const SHELL = ["/", "/index.html", "/styles.css", "/manifest.json", "/js/store.js", "/js/app.js",
+const SHELL = ["/", "/index.html", "/styles.css", "/manifest.json", "/js/store.js",
   "/js/training.js", "/js/diet.js", "/js/admin.js", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
