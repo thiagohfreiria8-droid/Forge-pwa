@@ -21,16 +21,11 @@ async function login(form) {
   button.disabled = true;
   error.textContent = "Verificando…";
   try {
- const res = await fetch('/api/login.js', {
-  try {
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    console.warn('Erro do servidor:', data, res.status);
-    return;
-  }
-} catch (e) {
-  console.error('Falha ao ler o erro:', e);
-}
+const res = await fetch('/api/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ password: form?.password?.value ?? '' })
+});
     const data = await res.json().catch(() => ({}));
     if (!form.isConnected) return; // modal foi cancelado
     if (res.status === 200 && data.ok === true) {
