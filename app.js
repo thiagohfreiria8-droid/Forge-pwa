@@ -33,7 +33,7 @@ function todayView() {
     <div class="card">${heading("Último treino", s.last ? esc(s.last.name) : "Nenhum ainda")}
       ${s.last ? `<p class="small muted">${s.last.date.split("-").reverse().join("/")} · ${s.last.exercises} exercícios · ${s.last.volume.toLocaleString("pt-BR")} kg</p>` : ""}</div>
     <div class="card">${heading("Recuperação estimada", `${s.recovery}%`)}<div class="bar"><i style="width:${s.recovery}%"></i></div></div>
-    <div class="card">${heading("Nutrição de hoje", "")}${macroSummary()}</div>
+    <div class="card">${heading("Nutrição de hoje", "", `<a class="btn sec mini" href="#/diet" data-a="go-history">Ver histórico</a>`)}${macroSummary()}</div>
     <div class="grid"><a class="btn sec" href="#/training" data-a="go-library">Exercícios</a><a class="btn sec" href="#/diet" data-a="go-meal">Registrar refeição</a></div>
     <div class="foundation"><span aria-hidden="true">/</span><button type="button" data-a="foundation">FOUNDATION 01</button></div>`;
 }
@@ -65,8 +65,9 @@ const VIEWS = { today: todayView, training: trainingView, diet: dietView, progre
 let lastTab;
 function render() {
   const tab = currentTab();
-  document.getElementById("view").classList.toggle("enter", tab !== lastTab); // anima só ao trocar de aba
-  lastTab = tab;
+  const screen = tab + ({ training: train.sub, diet: diet.sub, admin: ops.sub }[tab] || "");
+  document.getElementById("view").classList.toggle("enter", screen !== lastTab); // anima só ao trocar de tela
+  lastTab = screen;
   if (tab !== "diet") stopCamera();
   document.getElementById("view").innerHTML = VIEWS[tab]();
   document.querySelectorAll(".nav a").forEach((a) =>
@@ -88,15 +89,29 @@ document.addEventListener("click", (e) => {
   if (a === "close") return closeModal();
   if (a === "go-active") return void (train.sub = "active");
   if (a === "go-library") return void (train.sub = "library");
+  if (a === "go-history") return void (diet.sub = "history");
   if (a === "go-meal") return void (diet.sub = "camera");
   const inModal = !!el.closest("#modal");
   const y = window.scrollY;
+  const barBefore = document.querySelector("#view .soft .bar i")?.style.width;
   if (trainingClick(a, el) || dietClick(a, el) || adminClick(a, el)) {
     if (inModal) closeModal();
     render();
     window.scrollTo(0, y);
+    animateChange(a, el.dataset, barBefore);
   }
 });
+// Anima somente o que acabou de mudar (a tela é redesenhada a cada toque).
+function animateChange(action, data, barBefore) {
+  if (!["set-done", "add", "fav"].includes(action)) return;
+  const match = [...document.querySelectorAll(`#view [data-a="${action}"]`)]
+    .find((b) => b.dataset.name === data.name && b.dataset.i === data.i && b.dataset.j === data.j);
+  match?.classList.add("pop");
+  const bar = document.querySelector("#view .soft .bar i");
+  if (action === "set-done" && bar && barBefore && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    bar.animate([{ width: barBefore }, { width: bar.style.width }], { duration: 450, easing: "ease-out" });
+}
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
   if (e.key === "Enter" && e.target.matches('[role="button"]')) e.target.click();
